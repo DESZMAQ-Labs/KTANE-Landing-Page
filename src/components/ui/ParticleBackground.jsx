@@ -26,25 +26,49 @@ export default function ParticleBackground() {
         },
       },
       particles: {
-        number: { value: 80, density: { enable: true } },
+        number: {
+          value: 160,
+          density: {
+            enable: true,
+          },
+        },
         color: {
           value: ["#ea580c", "#f97316", "#fb923c", "#9ca3af", "#6b7280"],
+          animation: {
+            enable: false,
+          },
         },
-        shape: { type: "circle" },
+        shape: {
+          type: "circle",
+        },
         opacity: {
-          value: { min: 0.65, max: 0.95 },
+          value: {
+            min: 0.15,
+            max: 0.4,
+          },
         },
-        size: { value: { min: 2, max: 4 } },
+        size: {
+          value: {
+            min: 1.5,
+            max: 3.5,
+          },
+        },
         links: {
-          enable: false,
+          enable: true,
+          distance: 150,
+          color: "#f97316",
+          opacity: 0.3,
+          width: 1,
         },
         move: {
           enable: true,
-          speed: 0.8,
+          speed: 1,
           direction: "none",
-          random: false,
+          random: true,
           straight: false,
-          outModes: { default: "out" },
+          outModes: {
+            default: "out",
+          },
         },
       },
       detectRetina: true,
@@ -54,7 +78,7 @@ export default function ParticleBackground() {
 
   return (
     <ParticlesProvider init={init}>
-      <Particles id="tsparticles" key="orange-gray-dots" options={options} />
+      <Particles id="tsparticles" key="orange-gray-network" options={options} />
     </ParticlesProvider>
   );
 }
