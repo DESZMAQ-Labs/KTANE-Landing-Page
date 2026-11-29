@@ -1,9 +1,18 @@
 import { useMemo } from "react";
-import Particles from "@tsparticles/react";
+import Particles, { ParticlesProvider } from "@tsparticles/react";
+import { loadSlim } from "@tsparticles/slim";
+
+const init = async (engine) => {
+  await loadSlim(engine);
+};
 
 export default function ParticleBackground() {
   const options = useMemo(
     () => ({
+      fullScreen: {
+        enable: true,
+        zIndex: -1,
+      },
       fpsLimit: 120,
       interactivity: {
         events: {
@@ -14,7 +23,7 @@ export default function ParticleBackground() {
       particles: {
         number: { value: 80, density: { enable: true } },
         color: {
-          value: ["#ff6b00", "#ff8c00", "#9ca3af", "#6b7280"],
+          value: ["#ea580c", "#f97316", "#fb923c", "#fdba74"],
         },
         shape: { type: "circle" },
         opacity: {
@@ -39,6 +48,8 @@ export default function ParticleBackground() {
   );
 
   return (
-    <Particles id="tsparticles" key="orange-gray-dots" options={options} />
+    <ParticlesProvider init={init}>
+      <Particles id="tsparticles" options={options} />
+    </ParticlesProvider>
   );
 }
