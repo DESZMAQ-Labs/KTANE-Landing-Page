@@ -1,11 +1,12 @@
-import logo from "../../../public/ktane-logo.png";
+import logo from "/ktane-logo.png";
+import { Link } from "react-router";
 
 export default function Navbar() {
   const navbarButtons = [
-    { title: "How It Works" },
-    { title: "Modules" },
-    { title: "About" },
-    { title: "User Manual" },
+    { title: "How It Works", path: "/" },
+    { title: "Modules", path: "/" },
+    { title: "About", path: "/" },
+    { title: "User Manual", path: "/user-manual" },
   ];
 
   return (
@@ -29,14 +30,18 @@ export default function Navbar() {
         <div className="navbar-end flex flex-row gap-10">
           {navbarButtons.map((item, index) => {
             return (
-              <button key={index} className="btn btn-ghost">
-                <h3 className="text-base-content/75">{item.title}</h3>
-              </button>
+              <Link to={item.path} className="flex">
+                <button key={index} className="btn btn-ghost">
+                  <h3 className="text-base-content/75">{item.title}</h3>
+                </button>
+              </Link>
             );
           })}
-          <button className="btn btn-outline border-2 btn-primary transition-all">
-            Get Started
-          </button>
+          <Link to="/get-started" className="flex">
+            <button className="btn btn-outline border-2 btn-primary transition-all">
+              Get Started
+            </button>
+          </Link>
         </div>
       </div>
 
