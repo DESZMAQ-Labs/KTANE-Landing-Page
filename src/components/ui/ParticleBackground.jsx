@@ -23,7 +23,7 @@ export default function ParticleBackground() {
       particles: {
         number: { value: 80, density: { enable: true } },
         color: {
-          value: ["#ea580c", "#f97316", "#fb923c", "#fdba74"],
+          value: ["#ea580c", "#f97316", "#fb923c", "#9ca3af", "#6b7280"],
         },
         shape: { type: "circle" },
         opacity: {
@@ -49,7 +49,7 @@ export default function ParticleBackground() {
 
   return (
     <ParticlesProvider init={init}>
-      <Particles id="tsparticles" options={options} />
+      <Particles id="tsparticles" key="orange-gray-dots" options={options} />
     </ParticlesProvider>
   );
 }
