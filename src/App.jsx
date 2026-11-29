@@ -1,9 +1,13 @@
-function App() {
+import ParticleBackground from "./components/ui/ParticleBackground";
+
+export default function App() {
   return (
-    <div data-theme="sunset">
-      <h1 className="text-3xl font-bold underline">KTANE</h1>
+    <div className="relative min-h-screen">
+      <ParticleBackground />
+
+      <main className="relative z-10 p-8">
+        <h1>My React App</h1>
+      </main>
     </div>
   );
 }
-
-export default App;
