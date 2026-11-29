@@ -1,7 +1,7 @@
 export default function PDFCard() {
   return (
-    <div className="w-full mt-10 border border-primary card flex flex-row bg-base-100 px-5 py-8">
-      <div className="w-3/4">
+    <div className="w-full mt-10 border border-primary card flex flex-col lg:flex-row bg-base-100 px-5 py-8">
+      <div className="lg:w-3/4">
         <h3 className="text-primary text-sm">SECOND PLAYER / EXPERT</h3>
         <h1 className="text-base-content text-lg font-bold my-2">
           EXPERT DEFUSAL FIELD GUIDE
@@ -11,7 +11,7 @@ export default function PDFCard() {
           separate screen or offline reference.
         </p>
       </div>
-      <div className="w-1/4 flex flex-col gap-2 pl-20">
+      <div className="lg:w-1/4 flex flex-col gap-2 mt-2 lg:pl-20">
         <button className="btn btn-primary">View Manual</button>
         <button className="btn btn-outline btn-primary">Download PDF</button>
       </div>

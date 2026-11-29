@@ -35,7 +35,7 @@ export default function UserManualPage() {
     },
   ];
   return (
-    <div className="mx-40">
+    <div className="mx-5 lg:mx-40">
       <Header />
       <PDFCard />
       <div className="mt-10">
