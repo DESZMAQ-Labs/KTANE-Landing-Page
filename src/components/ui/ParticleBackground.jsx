@@ -9,6 +9,11 @@ const init = async (engine) => {
 export default function ParticleBackground() {
   const options = useMemo(
     () => ({
+      background: {
+        color: {
+          value: "#091319",
+        },
+      },
       fullScreen: {
         enable: true,
         zIndex: -1,
