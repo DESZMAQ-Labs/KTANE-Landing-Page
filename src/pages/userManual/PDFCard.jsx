@@ -6,7 +6,7 @@ export default function PDFCard() {
         <h1 className="text-base-content text-lg font-bold my-2">
           EXPERT DEFUSAL FIELD GUIDE
         </h1>
-        <p className="text-base-content/75">
+        <p className="text-base-content/75 text-sm">
           Open the Expert field guide in the app or download a PDF copy for a
           separate screen or offline reference.
         </p>
