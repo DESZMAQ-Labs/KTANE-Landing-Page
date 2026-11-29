@@ -1,0 +1,20 @@
+export default function PDFCard() {
+  return (
+    <div className="w-full mt-10 border border-primary card flex flex-col lg:flex-row bg-base-100 px-5 py-8">
+      <div className="lg:w-3/4">
+        <h3 className="text-primary text-sm">SECOND PLAYER / EXPERT</h3>
+        <h1 className="text-base-content text-lg font-bold my-2">
+          EXPERT DEFUSAL FIELD GUIDE
+        </h1>
+        <p className="text-base-content/75 text-sm">
+          Open the Expert field guide in the app or download a PDF copy for a
+          separate screen or offline reference.
+        </p>
+      </div>
+      <div className="lg:w-1/4 flex flex-col gap-2 mt-2 lg:pl-20">
+        <button className="btn btn-primary">View Manual</button>
+        <button className="btn btn-outline btn-primary">Download PDF</button>
+      </div>
+    </div>
+  );
+}

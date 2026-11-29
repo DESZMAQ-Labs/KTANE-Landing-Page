@@ -1,13 +1,23 @@
 import Navbar from "./components/ui/Navbar";
 import ParticleBackground from "./components/ui/ParticleBackground";
-import Header from "./pages/homePage/Header";
+import ErrorPage from "./pages/ErrorPage";
+import Homepage from "./pages/homePage/Homepage";
+import UserManualPage from "./pages/userManual/UserManualPage";
+import { BrowserRouter, Routes, Route } from "react-router";
 
 export default function App() {
   return (
-    <div className="relative min-h-screen">
-      <Navbar />
-      <ParticleBackground />
-      <Header />
-    </div>
+    <BrowserRouter>
+      <div className="relative min-h-screen">
+        <Navbar />
+        <ParticleBackground />
+        <Routes>
+          <Route path="/" element={<Homepage />} />
+          <Route path="/user-manual" element={<UserManualPage />} />
+          <Route path="/get-started" element={<h1>Test</h1>} />
+          <Route path="*" element={<ErrorPage />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
