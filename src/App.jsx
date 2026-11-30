@@ -5,10 +5,12 @@ import Homepage from "./pages/homePage/Homepage";
 import ManualSectionPage from "./pages/userManual/ManualSectionPage";
 import UserManualPage from "./pages/userManual/UserManualPage";
 import { BrowserRouter, Routes, Route } from "react-router";
+import ScrollToTop from "./components/ScrollToTop";
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="relative min-h-screen">
         <Navbar />
         <ParticleBackground />
