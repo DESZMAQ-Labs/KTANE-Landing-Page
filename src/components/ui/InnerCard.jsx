@@ -15,10 +15,10 @@ export default function InnerCard({ title, description, icon, index }) {
   }
   return (
     <div
-      className={`${icon ? "bg-base-300 border border-base-content/25" : ""} rounded-lg flex flex-row items-center px-2 py-3`}
+      className={`flex flex-row px-2 py-3 ${icon ? "items-center  bg-base-300 border border-base-content/25" : "items-start"} rounded-lg `}
     >
       <div
-        className={`p-3 rounded font-semibold ${icon ? "" : "mr-5 border border-base-content/25 text-primary bg-base-200"}`}
+        className={`text-sm rounded font-semibold ${icon ? "p-3" : "mr-5 border border-base-content/25 text-primary bg-base-200 py-2 px-3"}`}
       >
         {icon ? iconDisplay : `0${index}`}
       </div>

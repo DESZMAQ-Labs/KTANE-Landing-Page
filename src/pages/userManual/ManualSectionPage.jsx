@@ -11,7 +11,7 @@ export default function ManualSectionPage() {
 
   console.log("text", data.cards[1]);
   return (
-    <div className="mt-10 mx-5 lg:mx-90 pt-10 flex flex-col  rounded">
+    <div className="mt-10 mx-5 lg:mx-70 pt-10 flex flex-col  rounded">
       <div class="text-base-content/75 divider divider-start text-sm">
         / {data.slug}
       </div>

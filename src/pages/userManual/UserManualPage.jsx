@@ -8,7 +8,7 @@ export default function UserManualPage() {
   const currentPath = useLocation();
 
   return (
-    <div className="mx-5 lg:mx-90">
+    <div className="mx-5 lg:mx-70">
       <Header />
       <PDFCard />
       <div className="mt-10">
