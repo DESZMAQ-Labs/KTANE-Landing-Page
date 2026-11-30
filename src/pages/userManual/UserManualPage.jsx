@@ -10,7 +10,10 @@ export default function UserManualPage() {
   return (
     <div className="mx-5 lg:mx-70">
       <Header />
-      <PDFCard />
+      <div className="mt-10 aura aura-glow text-primary [--aura-color:var(--color-primary)]">
+        <PDFCard />
+      </div>
+
       <div className="mt-10">
         {userManualData.map((item, index) => {
           return (
