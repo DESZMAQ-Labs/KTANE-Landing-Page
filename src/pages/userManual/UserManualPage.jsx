@@ -17,7 +17,11 @@ export default function UserManualPage() {
         {userManualData.map((item, index) => {
           return (
             <div key={index} className="my-5">
-              <LinkCard index={index + 1} {...item} />
+              <LinkCard
+                index={index + 1}
+                {...item}
+                currentPath={currentPath.pathname}
+              />
             </div>
           );
         })}
