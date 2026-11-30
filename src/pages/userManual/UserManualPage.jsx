@@ -1,13 +1,17 @@
 import Header from "./Header";
 import PDFCard from "./PDFCard";
 import LinkCard from "./LinkCard";
+import { useLocation } from "react-router";
+
 export default function UserManualPage() {
+  const currentPath = useLocation();
+
   const links = [
     {
       title: "About the Game",
       subtitle:
         "What KTANE is and how the web interface works with the physical hardware.",
-      path: "/",
+      path: "/about-game",
     },
     {
       title: "Connecting Core Module to the Network",
@@ -34,6 +38,7 @@ export default function UserManualPage() {
       path: "/",
     },
   ];
+
   return (
     <div className="mx-5 lg:mx-40">
       <Header />
@@ -42,7 +47,11 @@ export default function UserManualPage() {
         {links.map((item, index) => {
           return (
             <div key={index} className="my-5">
-              <LinkCard index={index + 1} {...item} />
+              <LinkCard
+                index={index + 1}
+                {...item}
+                currentPath={currentPath.pathname}
+              />
             </div>
           );
         })}

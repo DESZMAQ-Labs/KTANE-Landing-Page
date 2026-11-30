@@ -1,10 +1,16 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "react-router";
-export default function LinkCard({ index, title, subtitle, path }) {
+export default function LinkCard({
+  currentPath,
+  index,
+  title,
+  subtitle,
+  path,
+}) {
   return (
     <Link
       className="group w-full bg-base-100 border border-base-content/25 flex items-center flex-row px-5 py-7 rounded-md hover:border-base-content/50"
-      to={path}
+      to={currentPath + path} //get parent url then append path
     >
       <div className="group-hover:border-primary bg-base-300 border border-base-content/25 px-3 py-2 rounded-md transition-all">
         <p className="group-hover:text-primary text-base-content/25 transition-all">
