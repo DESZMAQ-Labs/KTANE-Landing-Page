@@ -11,7 +11,7 @@ export default function PDFCard() {
           separate screen or offline reference.
         </p>
       </div>
-      <div className="lg:w-1/4 flex flex-col gap-2 mt-2 lg:pl-20">
+      <div className="lg:w-1/4 flex flex-col gap-2 mt-2 lg:pl-10">
         <button className="btn btn-primary">View Manual</button>
         <button className="btn btn-outline btn-primary">Download PDF</button>
       </div>

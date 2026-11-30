@@ -1,20 +1,27 @@
 import TextCard from "../../components/ui/TextCard";
 import NestedCard from "../../components/ui/NestedCard";
 import { ChevronLeft } from "lucide-react";
-import { Link } from "react-router";
-export default function AboutGame() {
+import { Link, useParams } from "react-router";
+import { userManualData } from "./data/data";
+export default function ManualSectionPage() {
+  //destructure the slug
+  const { slug } = useParams();
+  //get the same slug match
+  const data = userManualData.find((p) => p.slug === slug);
+
+  console.log("text", data.cards[1]);
   return (
-    <div className="mt-10 mx-60 pt-10 flex flex-col  rounded">
+    <div className="mt-10 mx-5 lg:mx-90 pt-10 flex flex-col  rounded">
       <div class="text-base-content/75 divider divider-start text-sm">
-        // MANUAL / ABOUT
+        / {data.slug}
       </div>
       <div>
-        <h1 className="text-3xl font-bold">About the Game</h1>
+        <h1 className="text-3xl font-bold">{data.title}</h1>
         <div className="mt-10 mb-5">
-          <TextCard />
+          <TextCard data={data.cards[0].paragraphs} />
         </div>
         <div>
-          <NestedCard />
+          <NestedCard data={data.cards[1]} />
         </div>
       </div>
       <div className="my-5">
