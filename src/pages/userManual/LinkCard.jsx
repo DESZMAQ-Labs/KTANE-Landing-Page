@@ -6,7 +6,7 @@ export default function LinkCard({ index, title, summary, slug }) {
       className="group w-full bg-base-100 border border-base-content/25 flex items-center flex-row px-5 py-7 rounded-xl hover:border-base-content/50"
       to={`/user-manual/${slug}`} //get parent url then append path
     >
-      <div className="group-hover:border-primary bg-base-300 border border-base-content/25 px-3 py-2 rounded-lg transition-all">
+      <div className="group-hover:border-primary bg-base-200 border border-base-content/25 px-3 py-2 rounded-lg transition-all">
         <p className="group-hover:text-primary text-base-content/25 transition-all">
           0{index}
         </p>
