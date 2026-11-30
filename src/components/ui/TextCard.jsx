@@ -1,6 +1,6 @@
 export default function TextCard() {
   return (
-    <div className="bg-base-100 border border-base-content/25 rounded-md flex flex-col gap-3 px-5 py-7">
+    <div className="bg-base-100 border border-base-content/25 rounded-xl flex flex-col gap-3 px-5 py-7">
       <p>
         KTANE is a cooperative bomb-defusal party game built around a custom
         Arduino-powered physical device. It is an original project inspired by
