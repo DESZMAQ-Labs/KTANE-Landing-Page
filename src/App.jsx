@@ -2,18 +2,25 @@ import Navbar from "./components/ui/Navbar";
 import ParticleBackground from "./components/ui/ParticleBackground";
 import ErrorPage from "./pages/ErrorPage";
 import Homepage from "./pages/homePage/Homepage";
+import ManualSectionPage from "./pages/userManual/ManualSectionPage";
 import UserManualPage from "./pages/userManual/UserManualPage";
 import { BrowserRouter, Routes, Route } from "react-router";
+import ScrollToTop from "./components/ScrollToTop";
 
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <div className="relative min-h-screen">
         <Navbar />
         <ParticleBackground />
         <Routes>
           <Route path="/" element={<Homepage />} />
-          <Route path="/user-manual" element={<UserManualPage />} />
+          <Route path="user-manual">
+            <Route index element={<UserManualPage />} />
+            <Route path=":slug" element={<ManualSectionPage />} />
+            <Route path="*" element={<ErrorPage />} />
+          </Route>
           <Route path="/get-started" element={<h1>Test</h1>} />
           <Route path="*" element={<ErrorPage />} />
         </Routes>
