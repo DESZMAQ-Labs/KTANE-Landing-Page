@@ -16,7 +16,7 @@ export default function ManualSectionPage() {
         / {data.slug}
       </div>
       <div>
-        <h1 className="text-3xl font-bold">{data.title}</h1>
+        <h1 className="text-3xl font-black text-white">{data.title}</h1>
         <div className="mt-10 mb-5">
           <TextCard data={data.cards[0].paragraphs} />
         </div>
