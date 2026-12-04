@@ -20,7 +20,7 @@ export default function InnerCard({ title, description, icon, index }) {
       <div
         className={`text-sm rounded font-semibold ${icon ? "p-3" : "mr-5 border border-base-content/25 text-primary bg-base-200 py-2 px-3"}`}
       >
-        {icon ? iconDisplay : `0${index}`}
+        {icon ? iconDisplay : `0${index + 1}`}
       </div>
 
       <div className="w-9/10 flex flex-col">
