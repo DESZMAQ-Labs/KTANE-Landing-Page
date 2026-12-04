@@ -1,16 +1,46 @@
-# React + Vite
+# KTANEpi V1.0 – Cooperative Timed-Bomb Puzzle Game
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> A cooperative IoT puzzle game where two players work together to defuse a simulated bomb before time runs out.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 🤝 **Cooperative Gameplay** – Two players work together as the Operator and Expert.
+- 🧩 **Five Puzzle Modules** – Wire Puzzle, Big Button, Simon Says, Memory, and Morse Code.
+- ⏱️ **Configurable Game Settings** – Customize the timer, strike limit, and available modules.
+- 🔌 **IoT Hardware Integration** – Physical puzzle modules communicate with the main system.
+- 🌐 **Web Interface** – Manage game sessions and access the user manual.
+- 🏆 **Leaderboard** – Track player performance.
 
-## React Compiler
+## 🛠️ Built With
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Hardware**
+- Orange Pi Zero 3
+- Arduino Nano
+- MAX485 / RS485 Communication
+- TFT Display, TM1637 Display, and Buzzer
 
-## Expanding the ESLint configuration
+**Software**
+- React.js
+- Tailwind CSS
+- C++
+- SQLite
+- Arduino IDE
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🎮 How It Works
+
+1. The **Operator** interacts with the physical puzzle modules.
+2. The **Expert** uses the manual to guide the Operator.
+3. Players solve the puzzles before the timer runs out.
+4. Incorrect answers result in strikes. Too many strikes or running out of time ends the game.
+
+## 👥 Development Team
+
+**DeSZMAQ Solutions**
+
+## 🙏 Acknowledgment
+
+Inspired by [Keep Talking and Nobody Explodes](https://keeptalkinggame.com/) by Steel Crate Games.
+
+---
+
+**Real Wires. Real Timer. Real Pressure.**
