@@ -3,7 +3,7 @@ export default function PDFCard() {
     <div className="w-full border border-primary card flex flex-col lg:flex-row bg-base-100 px-5 py-8">
       <div className="lg:w-3/4">
         <h3 className="text-primary text-sm">SECOND PLAYER / EXPERT</h3>
-        <h1 className="text-base-content text-lg font-bold my-2">
+        <h1 className="text-white text-lg font-bold my-2">
           EXPERT DEFUSAL FIELD GUIDE
         </h1>
         <p className="text-base-content/75 text-sm">
