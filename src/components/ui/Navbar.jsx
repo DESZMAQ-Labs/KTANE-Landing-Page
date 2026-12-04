@@ -1,18 +1,34 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import logo from "/ktane-logo.png";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
   const navbarButtons = [
-    { title: "How It Works", path: "/" },
-    { title: "Modules", path: "/" },
-    { title: "About", path: "/" },
+    { title: "How It Works", path: "how-it-works" },
+    { title: "Modules", path: "modules" },
+    { title: "About", path: "about" },
     { title: "User Manual", path: "/user-manual" },
   ];
 
   const closeMenu = () => setIsOpen(false);
+
+  const handleSectionNavigation = (path) => {
+    closeMenu();
+    if (location.pathname !== "/") {
+      navigate("");
+      setTimeout(() => {
+        document.getElementById(path)?.scrollIntoView({
+          behavior: "smooth",
+        });
+      }, 100);
+    } else {
+      document.getElementById(path)?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   return (
     <nav className="relative z-50 bg-base-100 border-y border-base-content/25 shadow-sm px-4 sm:px-8 lg:px-20">
@@ -35,15 +51,30 @@ export default function Navbar() {
 
         {/* Desktop Menu */}
         <div className="navbar-end hidden lg:flex gap-6 xl:gap-10">
-          {navbarButtons.map((item) => (
-            <Link
-              key={item.title}
-              to={item.path}
-              className="btn btn-ghost text-base-content/75 font-semibold"
-            >
-              {item.title}
-            </Link>
-          ))}
+          {navbarButtons.map((item) => {
+            if (!item.path.startsWith("/")) {
+              //if navigation path is same page
+              return (
+                <button
+                  key={item.title}
+                  onClick={() => handleSectionNavigation(item.path)}
+                  className="btn btn-ghost text-base-content/75 font-semibold"
+                >
+                  {item.title}
+                </button>
+              );
+            } else {
+              return (
+                <Link
+                  key={item.title}
+                  to={item.path}
+                  className="btn btn-ghost text-base-content/75 font-semibold"
+                >
+                  {item.title}
+                </Link>
+              );
+            }
+          })}
 
           <Link
             to="/get-started"
@@ -112,18 +143,34 @@ export default function Navbar() {
       >
         <div className="overflow-hidden min-h-0">
           <ul className="menu w-full gap-1 px-0 pt-2 pb-4 border-t border-base-content/10">
-            {navbarButtons.map((item) => (
-              <li key={item.title}>
-                <Link
-                  to={item.path}
-                  onClick={closeMenu}
-                  tabIndex={isOpen ? 0 : -1}
-                  className="text-base-content/80 font-medium py-3"
-                >
-                  {item.title}
-                </Link>
-              </li>
-            ))}
+            {navbarButtons.map((item) => {
+              if (!item.path.startsWith("/")) {
+                //if navigation path is same page
+                return (
+                  <li key={item.title}>
+                    <button
+                      key={item.title}
+                      onClick={() => handleSectionNavigation(item.path)}
+                      className="btn btn-ghost text-base-content/75 font-semibold"
+                    >
+                      {item.title}
+                    </button>
+                  </li>
+                );
+              } else {
+                return (
+                  <li key={item.title}>
+                    <Link
+                      key={item.title}
+                      to={item.path}
+                      className="btn btn-ghost text-base-content/75 font-semibold"
+                    >
+                      {item.title}
+                    </Link>
+                  </li>
+                );
+              }
+            })}
 
             <li className="mt-2">
               <Link
