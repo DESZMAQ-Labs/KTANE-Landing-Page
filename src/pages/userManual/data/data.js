@@ -1,7 +1,7 @@
 export const userManualData = [
   {
     number: "01",
-    title: "About the Game",
+    title: "ABOUT THE GAME",
     summary:
       "What KTANE is and how the web interface works with the physical hardware.",
     slug: "about-game",
@@ -46,7 +46,7 @@ export const userManualData = [
   {
     number: "02",
     breadcrumb: "// MANUAL / NETWORK",
-    title: "Connecting Core Module to the Network",
+    title: "CONNECTING CORE MODULE TO THE NETWORK",
     summary:
       "How to connect the Core Module to your local network via the web interface.",
     slug: "connecting-core-module",
@@ -114,7 +114,7 @@ export const userManualData = [
   {
     number: "03",
     breadcrumb: "// MANUAL / MODULES",
-    title: "Connecting Puzzle Modules to the Core Module",
+    title: "CONNECTING PUZZLE MODULES TO THE CORE MODULE",
     summary:
       "How the physical puzzle modules communicate with and register to the Core Module.",
     slug: "connecting-puzzle-modules",
@@ -169,7 +169,7 @@ export const userManualData = [
   },
   {
     number: "04",
-    title: "Starting a Game",
+    title: "STARTING THE GAME",
     summary:
       "The complete step-by-step process for launching a defusal session.",
     slug: "starting-a-game",
@@ -242,7 +242,7 @@ export const userManualData = [
   },
   {
     number: "05",
-    title: "Customizing Gameplay",
+    title: "CUSTOMIZING GAMEPLAY",
     summary:
       "How to configure time limits, strike limits, difficulty, and active modules.",
     slug: "customizing-gameplay",

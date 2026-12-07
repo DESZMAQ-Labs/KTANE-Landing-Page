@@ -1,6 +1,10 @@
 import logo from "/ktane-logo.png";
 import { Link } from "react-router";
-import { SlidersHorizontal, MessagesSquare, ClipboardCheck } from "lucide-react";
+import {
+  SlidersHorizontal,
+  MessagesSquare,
+  ClipboardCheck,
+} from "lucide-react";
 
 const steps = [
   {
@@ -58,7 +62,10 @@ function HowItWorks() {
                   <span className="font-mono text-sm font-bold text-primary">
                     {step.number}
                   </span>
-                  <Icon className="h-5 w-5 text-neutral-500" strokeWidth={1.5} />
+                  <Icon
+                    className="h-5 w-5 text-neutral-500"
+                    strokeWidth={1.5}
+                  />
                 </div>
 
                 <h3 className="mt-7 text-2xl font-bold uppercase tracking-tight text-white">
@@ -83,63 +90,77 @@ export default function Header() {
       ?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const stats = [
+    { value: "02", label: "Player Roles" },
+    { value: "05", label: "Modules" },
+    { value: "01", label: "Shared Goal" },
+  ];
+
   return (
     <>
-      <main className="flex flex-row h-screen w-full">
-        <div className="w-1/2 flex justify-center items-center px-8">
-          <div className="flex flex-col gap-8 max-w-xl">
-            {/* Eyebrow with line */}
-            <div className="flex items-center gap-4 font-mono text-xs font-semibold uppercase tracking-[0.25em] text-primary">
-              <span className="flex items-center gap-2">
+      <main className="flex min-h-screen w-full flex-col lg:flex-row">
+        {/* Left Content */}
+        <div className="flex w-full items-center justify-center px-5 py-16 sm:px-8 sm:py-20 lg:w-1/2 lg:px-10 lg:py-12">
+          <div className="flex w-full max-w-xl flex-col gap-7 sm:gap-8">
+            {/* Eyebrow */}
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-primary sm:gap-4 sm:text-xs sm:tracking-[0.25em]">
+              <span className="flex shrink-0 items-center gap-2">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
                 KTANE V1.0
               </span>
+
               <span className="text-neutral-600">/</span>
-              <span className="whitespace-nowrap">Cooperative Hardware Puzzle</span>
-              <span className="h-px flex-1 bg-gradient-to-r from-primary/60 to-transparent" />
+
+              <span className="whitespace-nowrap">
+                Cooperative Hardware Puzzle
+              </span>
+
+              <span className="hidden h-px flex-1 bg-gradient-to-r from-primary/60 to-transparent sm:block" />
             </div>
 
             {/* Headline */}
-            <h1 className="space-y-1 text-6xl xl:text-7xl font-black leading-[0.95] tracking-tight text-white">
+            <h1 className="text-5xl font-black leading-[0.95] tracking-tight text-white sm:text-6xl xl:text-7xl">
               <span className="block">REAL WIRES.</span>
               <span className="block">REAL TIMER.</span>
               <span className="block text-primary">REAL PRESSURE.</span>
             </h1>
 
             {/* Description */}
-            <div className="space-y-2 text-lg leading-relaxed text-neutral-400">
+            <div className="space-y-2 text-base leading-relaxed text-neutral-400 sm:text-lg">
               <p>One player faces the device. The other reads the manual.</p>
+
               <p>
-                <span className="text-white">Communicate</span>, solve every module,
-                and beat the countdown.
+                <span className="text-white">Communicate</span>, solve every
+                module, and beat the countdown.
               </p>
             </div>
 
             {/* Buttons */}
-            <div className="flex flex-row gap-3 pt-2">
-              <Link to="/get-started" className="btn btn-primary px-8">
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row">
+              <Link
+                to="/get-started"
+                className="btn btn-primary w-full px-8 sm:w-auto"
+              >
                 Get Started →
               </Link>
+
               <button
                 onClick={scrollToHowItWorks}
-                className="btn btn-outline btn-primary border-2 px-8"
+                className="btn btn-outline btn-primary w-full border-2 px-8 sm:w-auto"
               >
                 How it Works
               </button>
             </div>
 
             {/* Stats */}
-            <div className="mt-4 flex gap-10 border-t border-white/10 pt-8">
-              {[
-                { value: "02", label: "Player Roles" },
-                { value: "05", label: "Modules" },
-                { value: "01", label: "Shared Goal" },
-              ].map((stat) => (
+            <div className="mt-3 grid grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:mt-4 sm:gap-10 sm:pt-8">
+              {stats.map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-1">
-                  <span className="font-mono text-2xl font-bold text-primary">
+                  <span className="font-mono text-2xl font-bold text-primary sm:text-3xl">
                     {stat.value}
                   </span>
-                  <span className="text-xs uppercase tracking-widest text-neutral-500">
+
+                  <span className="text-[9px] uppercase tracking-wider text-neutral-500 sm:text-xs sm:tracking-widest">
                     {stat.label}
                   </span>
                 </div>
@@ -148,10 +169,10 @@ export default function Header() {
           </div>
         </div>
 
-        <div className="w-1/2 flex justify-center items-center pb-9">
-          {/* Outer card */}
-          <div className="relative h-[520px] w-[540px] max-w-[90%] overflow-hidden rounded-2xl border border-primary/45 bg-[#1a1a1a] shadow-[0_0_40px_rgba(0,0,0,0.6)]">
-            {/* Iframe fills the whole card (bottom layer) */}
+        {/* Right Content / 3D Model */}
+        <div className="flex w-full items-center justify-center px-5 pb-16 sm:px-8 lg:w-1/2 lg:px-6 lg:pb-12">
+          <div className="relative h-[380px] w-full max-w-[540px] overflow-hidden rounded-2xl border border-primary/45 bg-[#1a1a1a] shadow-[0_0_40px_rgba(0,0,0,0.6)] sm:h-[460px] lg:h-[520px]">
+            {/* 3D Model */}
             <iframe
               title="3D Model"
               className="absolute inset-0 z-0 h-full w-full"
@@ -161,17 +182,30 @@ export default function Header() {
               allowFullScreen
             />
 
-            {/* Header bar (top layer) */}
-            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b border-white/10 bg-base-100/90 px-6 py-4 font-mono text-xs tracking-widest backdrop-blur-sm">
-              <span className="font-bold text-primary">DEVICE CONCEPT / V1.0</span>
-              <span className="text-neutral-600">CORE ✦ 05 MODULES</span>
+            {/* Header Bar */}
+            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-base-100/90 px-3 py-3 font-mono text-[9px] tracking-wider backdrop-blur-sm sm:px-6 sm:py-4 sm:text-xs sm:tracking-widest">
+              <span className="font-bold text-primary">
+                DEVICE CONCEPT / V1.0
+              </span>
+
+              <span className="whitespace-nowrap text-neutral-600">
+                CORE ✦ 05 MODULES
+              </span>
             </div>
 
-            {/* Footer labels (top layer) */}
-            <div className="absolute inset-x-0 bottom-0 z-10 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-base-100/90 font-mono text-xs tracking-widest text-neutral-500 backdrop-blur-sm">
-              <div className="py-5 text-center">UNOFFICIAL PHYSICAL ADAPTATION</div>
-              <div className="py-5 text-center">INSPIRED BY KTANE</div>
-              <div className="py-5 text-center">ENGINEERED BY DESZMAQ SOLUTIONS</div>
+            {/* Footer */}
+            <div className="absolute inset-x-0 bottom-0 z-10 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-base-100/90 font-mono text-[7px] leading-relaxed tracking-wide text-neutral-500 backdrop-blur-sm sm:text-[9px] sm:tracking-wider md:text-[10px]">
+              <div className="flex items-center justify-center px-1 py-3 text-center sm:py-5">
+                UNOFFICIAL PHYSICAL ADAPTATION
+              </div>
+
+              <div className="flex items-center justify-center px-1 py-3 text-center sm:py-5">
+                INSPIRED BY KTANE
+              </div>
+
+              <div className="flex items-center justify-center px-1 py-3 text-center sm:py-5">
+                ENGINEERED BY DESZMAQ SOLUTIONS
+              </div>
             </div>
           </div>
         </div>

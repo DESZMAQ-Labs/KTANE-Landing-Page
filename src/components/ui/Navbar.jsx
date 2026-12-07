@@ -51,14 +51,14 @@ export default function Navbar() {
 
         {/* Desktop Menu */}
         <div className="navbar-end hidden lg:flex gap-6 xl:gap-10">
-          {navbarButtons.map((item) => {
+          {navbarButtons.map((item, index) => {
             if (!item.path.startsWith("/")) {
               //if navigation path is same page
               return (
                 <button
-                  key={item.title}
+                  key={item.title || index}
                   onClick={() => handleSectionNavigation(item.path)}
-                  className="btn btn-ghost text-base-content/75 font-semibold"
+                  className={`btn btn-ghost ${"text-base-content/75"} font-semibold`}
                 >
                   {item.title}
                 </button>
@@ -66,9 +66,9 @@ export default function Navbar() {
             } else {
               return (
                 <Link
-                  key={item.title}
+                  key={item.title || index}
                   to={item.path}
-                  className="btn btn-ghost text-base-content/75 font-semibold"
+                  className="btn btn-ghost text-primary font-bold"
                 >
                   {item.title}
                 </Link>

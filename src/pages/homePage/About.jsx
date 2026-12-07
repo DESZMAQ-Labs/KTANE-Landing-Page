@@ -24,9 +24,9 @@ export default function About() {
             <p className="mt-8 text-lg leading-8 text-neutral-400">
               KTANE V1.0 is a university IoT project developed by DESZMAQ Labs.
               Inspired by cooperative bomb-defusal games, it brings the
-              challenge into the physical world through a central controller
-              and Arduino puzzle modules. An Arduino-OrangePi based puzzle with
-              a web interface connects the physical challenge to game setup,
+              challenge into the physical world through a central controller and
+              Arduino puzzle modules. An Arduino-OrangePi based puzzle with a
+              web interface connects the physical challenge to game setup,
               status, and results.
             </p>
 
@@ -38,8 +38,8 @@ export default function About() {
                 The system is designed to connect physical hardware with
                 gameplay configuration, time and strike tracking, and a
                 leaderboard for recording game performance. The project aims to
-                make cooperative puzzle gameplay customizable through
-                selectable puzzle modules and adjustable game settings.
+                make cooperative puzzle gameplay customizable through selectable
+                puzzle modules and adjustable game settings.
               </p>
             </div>
           </div>
@@ -79,18 +79,6 @@ export default function About() {
           </div>
         </div>
       </section>
-
-      {/* Footer bar (no button) */}
-      <footer className="w-full border-t border-white/[0.07] px-8 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-neutral-600">
-            KTANE // Bomb Defusal System
-          </p>
-          <p className="text-sm text-neutral-600">
-            Arduino-OrangePi powered cooperative play
-          </p>
-        </div>
-      </footer>
     </>
   );
 }

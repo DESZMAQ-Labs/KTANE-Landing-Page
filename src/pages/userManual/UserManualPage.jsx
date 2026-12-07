@@ -8,7 +8,7 @@ export default function UserManualPage() {
   const currentPath = useLocation();
 
   return (
-    <div className="mx-5 lg:mx-70">
+    <div className="mx-5 px-3 lg:mx-70">
       <Header />
       <div className="w-full mt-10 aura aura-glow text-primary">
         <PDFCard />
@@ -16,7 +16,7 @@ export default function UserManualPage() {
       <div className="mt-10">
         {userManualData.map((item, index) => {
           return (
-            <div key={index} className="my-5">
+            <div key={index} className="my-7 shadow-md">
               <LinkCard
                 index={index + 1}
                 {...item}
