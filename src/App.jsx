@@ -7,11 +7,13 @@ import UserManualPage from "./pages/userManual/UserManualPage";
 import { BrowserRouter, Routes, Route } from "react-router";
 import ScrollToTop from "./components/ScrollToTop";
 import GetStartedPage from "./pages/GetStartedPage/GetStartedPage";
+import ScrollToTopButton from "./components/ScrollToTopButton";
 
 export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      <ScrollToTopButton />
       <div className="relative min-h-screen">
         <Navbar />
         <ParticleBackground />
