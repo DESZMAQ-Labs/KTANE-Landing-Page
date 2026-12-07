@@ -845,7 +845,7 @@ export default function GetStartedPage({
             Two roles. One device.
           </h2>
         </div>
-        <div className="grid gap-8 border border-white/[0.08] bg-white/[0.015] p-6 sm:grid-cols-2 sm:p-8 lg:p-10">
+        <div className="rounded-md grid gap-8 border border-white/[0.08] bg-white/[0.015] p-6 sm:grid-cols-2 sm:p-8 lg:p-10">
           <div>
             <TechnicalLabel>01 / Operator</TechnicalLabel>
             <p className="mt-4 text-sm leading-7 text-neutral-400 sm:text-base">
@@ -887,7 +887,7 @@ export default function GetStartedPage({
                 puzzle modules. Internet access is optional for local gameplay.
               </p>
             </div>
-            <div className="border border-emerald-500/25 bg-emerald-500/[0.04] p-4">
+            <div className="rounded-md  border border-emerald-500/25 bg-emerald-500/[0.04] p-4">
               <div className="flex items-center gap-2">
                 <Power
                   className="h-4 w-4 text-emerald-300"
@@ -932,8 +932,8 @@ export default function GetStartedPage({
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
           <aside className="space-y-4" aria-label="Setup navigation">
-            <div className="border border-white/10 bg-[#141414]/90">
-              <div className="border-b border-white/10 px-5 py-4">
+            <div className="rounded-md border border-white/10 bg-[#141414]/90">
+              <div className="rounded-md border-b border-white/10 px-5 py-4">
                 <TechnicalLabel>Procedure index</TechnicalLabel>
                 <h2 className="mt-2 text-sm font-bold uppercase tracking-wider text-white">
                   Initialization steps
@@ -1015,7 +1015,7 @@ export default function GetStartedPage({
           </aside>
 
           <section
-            className="min-w-0 border border-white/10 bg-[#141414]/90 p-5 sm:p-7 lg:p-9"
+            className="rounded-md min-w-0 border border-white/10 bg-[#141414]/90 p-5 sm:p-7 lg:p-9"
             aria-labelledby="current-setup-heading"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-5">
@@ -1059,7 +1059,7 @@ export default function GetStartedPage({
                 type="button"
                 onClick={() => goToStep(activeStep - 1)}
                 disabled={activeStep === 0}
-                className="inline-flex min-h-11 items-center justify-center gap-2 border border-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-300 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-30"
+                className="inline-flex min-h-11 items-center justify-center gap-2 border border-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-300 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-30 rounded-md"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Previous
               </button>
@@ -1067,7 +1067,7 @@ export default function GetStartedPage({
                 <button
                   type="button"
                   onClick={() => goToStep(activeStep + 1)}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 bg-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 bg-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-md"
                 >
                   Next procedure{" "}
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
