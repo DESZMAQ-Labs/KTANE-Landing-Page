@@ -721,7 +721,7 @@ export default function GetStartedPage({
   };
 
   return (
-    <main className="relative z-10 mx-auto min-h-screen max-w-[1480px] px-5 pb-24 pt-28 sm:px-8 lg:px-10">
+    <main className="relative z-10 mx-5 min-h-screen max-w-[1480px] px-5 pb-24 pt-28 sm:px-8 lg:px-10">
       {/* Reference-inspired product hero: media on the left, headline and details on the right. */}
       <section className="grid items-center gap-12 border-b border-white/[0.08] pb-20 pt-5 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 xl:gap-16">
         <div className="min-w-0 space-y-4">

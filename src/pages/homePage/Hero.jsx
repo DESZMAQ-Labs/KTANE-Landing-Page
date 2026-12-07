@@ -1,6 +1,10 @@
 import logo from "/ktane-logo.png";
 import { Link } from "react-router";
-import { SlidersHorizontal, MessagesSquare, ClipboardCheck } from "lucide-react";
+import {
+  SlidersHorizontal,
+  MessagesSquare,
+  ClipboardCheck,
+} from "lucide-react";
 
 const steps = [
   {
@@ -58,7 +62,10 @@ function HowItWorks() {
                   <span className="font-mono text-sm font-bold text-primary">
                     {step.number}
                   </span>
-                  <Icon className="h-5 w-5 text-neutral-500" strokeWidth={1.5} />
+                  <Icon
+                    className="h-5 w-5 text-neutral-500"
+                    strokeWidth={1.5}
+                  />
                 </div>
 
                 <h3 className="mt-7 text-2xl font-bold uppercase tracking-tight text-white">
@@ -95,7 +102,9 @@ export default function Header() {
                 KTANE V1.0
               </span>
               <span className="text-neutral-600">/</span>
-              <span className="whitespace-nowrap">Cooperative Hardware Puzzle</span>
+              <span className="whitespace-nowrap">
+                Cooperative Hardware Puzzle
+              </span>
               <span className="h-px flex-1 bg-gradient-to-r from-primary/60 to-transparent" />
             </div>
 
@@ -110,8 +119,8 @@ export default function Header() {
             <div className="space-y-2 text-lg leading-relaxed text-neutral-400">
               <p>One player faces the device. The other reads the manual.</p>
               <p>
-                <span className="text-white">Communicate</span>, solve every module,
-                and beat the countdown.
+                <span className="text-white">Communicate</span>, solve every
+                module, and beat the countdown.
               </p>
             </div>
 
@@ -163,15 +172,21 @@ export default function Header() {
 
             {/* Header bar (top layer) */}
             <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between border-b border-white/10 bg-base-100/90 px-6 py-4 font-mono text-xs tracking-widest backdrop-blur-sm">
-              <span className="font-bold text-primary">DEVICE CONCEPT / V1.0</span>
+              <span className="font-bold text-primary">
+                DEVICE CONCEPT / V1.0
+              </span>
               <span className="text-neutral-600">CORE ✦ 05 MODULES</span>
             </div>
 
             {/* Footer labels (top layer) */}
             <div className="absolute inset-x-0 bottom-0 z-10 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 bg-base-100/90 font-mono text-xs tracking-widest text-neutral-500 backdrop-blur-sm">
-              <div className="py-5 text-center">UNOFFICIAL PHYSICAL ADAPTATION</div>
+              <div className="py-5 text-center">
+                UNOFFICIAL PHYSICAL ADAPTATION
+              </div>
               <div className="py-5 text-center">INSPIRED BY KTANE</div>
-              <div className="py-5 text-center">ENGINEERED BY DESZMAQ SOLUTIONS</div>
+              <div className="py-5 text-center">
+                ENGINEERED BY DESZMAQ SOLUTIONS
+              </div>
             </div>
           </div>
         </div>
