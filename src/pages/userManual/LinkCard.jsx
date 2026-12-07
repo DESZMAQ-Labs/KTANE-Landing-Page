@@ -12,7 +12,7 @@ export default function LinkCard({ index, title, summary, slug }) {
         </p>
       </div>
       <div className="flex flex-col pl-5 w-full">
-        <h2 className="text-base-content text-md font-semibold">{title}</h2>
+        <h2 className="text-white text-md font-semibold">{title}</h2>
         <p className="text-base-content/75 text-sm mt-1">{summary}</p>
       </div>
       <ChevronRight className="text-base-content group-hover:text-primary group-hover:scale-125 group-hover:pl-1 transition-all" />
