@@ -22,6 +22,7 @@ import {
   Wifi,
   XCircle,
 } from "lucide-react";
+import TechnicalLabel from "../../components/TechnicalLabel";
 
 const steps = [
   { number: "01", title: "Prepare the system", icon: PackageCheck },
@@ -62,14 +63,6 @@ const statusPresentation = {
   },
 };
 
-function TechnicalLabel({ children }) {
-  return (
-    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-primary">
-      {children}
-    </p>
-  );
-}
-
 function InfoRow({ label, value, mono = false }) {
   return (
     <div className="flex flex-col gap-2 border-b border-white/[0.07] py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
@@ -97,7 +90,9 @@ function InstructionLine({ number, title, children }) {
         <h3 className="text-sm font-bold uppercase tracking-wide text-white">
           {title}
         </h3>
-        <div className="mt-2 text-sm leading-7 text-neutral-400">{children}</div>
+        <div className="mt-2 text-sm leading-7 text-neutral-400">
+          {children}
+        </div>
       </div>
     </li>
   );
@@ -109,16 +104,26 @@ function Notice({ tone = "info", title, children }) {
     warning: "border-primary/35 bg-primary/[0.06]",
     danger: "border-red-500/35 bg-red-500/[0.06]",
   };
-  const Icon = tone === "danger" ? ShieldAlert : tone === "warning" ? AlertTriangle : CircleHelp;
+  const Icon =
+    tone === "danger"
+      ? ShieldAlert
+      : tone === "warning"
+        ? AlertTriangle
+        : CircleHelp;
 
   return (
     <div className={`flex gap-3 border p-4 ${styles[tone]}`}>
-      <Icon className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+      <Icon
+        className="mt-0.5 h-4 w-4 shrink-0 text-primary"
+        aria-hidden="true"
+      />
       <div>
         <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white">
           {title}
         </h3>
-        <div className="mt-2 text-sm leading-6 text-neutral-400">{children}</div>
+        <div className="mt-2 text-sm leading-6 text-neutral-400">
+          {children}
+        </div>
       </div>
     </div>
   );
@@ -153,7 +158,8 @@ function StepContent({
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-400">
               Gather the required hardware and a Wi-Fi-capable device before
-              powering up KTANE. Local gameplay does not require internet access.
+              powering up KTANE. Local gameplay does not require internet
+              access.
             </p>
           </div>
 
@@ -172,7 +178,9 @@ function StepContent({
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-primary/40 text-primary">
                     <Check className="h-3 w-3" aria-hidden="true" />
                   </span>
-                  <span className="text-sm leading-6 text-neutral-300">{item}</span>
+                  <span className="text-sm leading-6 text-neutral-300">
+                    {item}
+                  </span>
                   <span className="ml-auto pl-3 font-mono text-[10px] text-neutral-600">
                     {String(index + 1).padStart(2, "0")}
                   </span>
@@ -269,7 +277,10 @@ function StepContent({
               select it. The exact network name must be confirmed from the
               hardware or firmware configuration.
             </InstructionLine>
-            <InstructionLine number="03" title="Connect and remain on the network">
+            <InstructionLine
+              number="03"
+              title="Connect and remain on the network"
+            >
               Enter the Core AP password only if the configured access point
               requires one. Return to the browser after the device reports that
               it is connected.
@@ -288,17 +299,26 @@ function StepContent({
                 label="Core AP SSID"
                 value={
                   coreApSsid || (
-                    <PlaceholderValue>Requires hardware confirmation</PlaceholderValue>
+                    <PlaceholderValue>
+                      Requires hardware confirmation
+                    </PlaceholderValue>
                   )
                 }
                 mono
               />
               <InfoRow
                 label="Core AP password"
-                value={<PlaceholderValue>Not supplied / confirm configuration</PlaceholderValue>}
+                value={
+                  <PlaceholderValue>
+                    Not supplied / confirm configuration
+                  </PlaceholderValue>
+                }
                 mono
               />
-              <InfoRow label="Connection type" value="Direct Wi-Fi access point" />
+              <InfoRow
+                label="Connection type"
+                value="Direct Wi-Fi access point"
+              />
             </div>
           </div>
 
@@ -345,7 +365,8 @@ function StepContent({
                 rel="noreferrer"
                 className="mt-4 inline-flex min-h-11 items-center gap-2 border border-primary px-4 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
-                Open local interface <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                Open local interface{" "}
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
               </a>
             ) : (
               <p className="mt-3 text-xs leading-6 text-neutral-500">
@@ -357,7 +378,9 @@ function StepContent({
           </div>
 
           <div>
-            <TechnicalLabel>Troubleshooting / If the interface does not load</TechnicalLabel>
+            <TechnicalLabel>
+              Troubleshooting / If the interface does not load
+            </TechnicalLabel>
             <div className="mt-3 divide-y divide-white/[0.07] border-y border-white/[0.07]">
               <InfoRow
                 label="Core Module still booting"
@@ -414,7 +437,10 @@ function StepContent({
               </span>
             </div>
             <div className="border border-white/10 bg-black/20 p-5">
-              <Network className="h-5 w-5 text-neutral-400" aria-hidden="true" />
+              <Network
+                className="h-5 w-5 text-neutral-400"
+                aria-hidden="true"
+              />
               <h3 className="mt-4 text-lg font-black uppercase text-white">
                 Destination Wi-Fi
               </h3>
@@ -429,18 +455,25 @@ function StepContent({
           </div>
 
           <ol className="space-y-2">
-            <InstructionLine number="01" title="Open Network Setup in the local interface">
+            <InstructionLine
+              number="01"
+              title="Open Network Setup in the local interface"
+            >
               Use the network configuration area provided by the running KTANE
               interface. This page does not submit network credentials.
             </InstructionLine>
-            <InstructionLine number="02" title="Enter the destination network details">
+            <InstructionLine
+              number="02"
+              title="Enter the destination network details"
+            >
               Enter the destination Wi-Fi SSID and password in the local
               interface's actual configuration form.
             </InstructionLine>
             <InstructionLine number="03" title="Wait for a confirmed result">
               The Core Module will attempt to join the destination network. Use
-              the response from the real system to determine whether it connected
-              successfully; do not treat a submitted form as proof of connection.
+              the response from the real system to determine whether it
+              connected successfully; do not treat a submitted form as proof of
+              connection.
             </InstructionLine>
           </ol>
 
@@ -450,14 +483,15 @@ function StepContent({
               onClick={onOpenNetworkSettings}
               className="inline-flex min-h-12 items-center gap-3 bg-primary px-5 py-3 text-sm font-bold text-black transition-colors hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             >
-              Open Network Setup <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Open Network Setup{" "}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           ) : (
             <Notice title="Network setup integration not connected here">
-              No Wi-Fi configuration endpoint or network-setup route was included
-              in the supplied files. Configure destination Wi-Fi from the local
-              interface only when that real feature is available. This guide does
-              not collect, store, or transmit your password.
+              No Wi-Fi configuration endpoint or network-setup route was
+              included in the supplied files. Configure destination Wi-Fi from
+              the local interface only when that real feature is available. This
+              guide does not collect, store, or transmit your password.
             </Notice>
           )}
 
@@ -483,7 +517,8 @@ function StepContent({
             <p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-400">
               Check the puzzle module states before beginning. At least one
               active puzzle module is required. Network connectivity is reported
-              separately and must not determine whether local gameplay can start.
+              separately and must not determine whether local gameplay can
+              start.
             </p>
           </div>
 
@@ -496,18 +531,26 @@ function StepContent({
                 </h3>
               </div>
               <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">
-                {moduleListAvailable ? "LIVE DATA PROVIDED" : "AWAITING INTEGRATION"}
+                {moduleListAvailable
+                  ? "LIVE DATA PROVIDED"
+                  : "AWAITING INTEGRATION"}
               </span>
             </div>
 
             {moduleListAvailable && modules.length > 0 ? (
-              <ul className="divide-y divide-white/[0.06] px-5" aria-live="polite">
+              <ul
+                className="divide-y divide-white/[0.06] px-5"
+                aria-live="polite"
+              >
                 {modules.map((module, index) => {
-                  const normalizedStatus = String(module.status || "unknown").toLowerCase();
+                  const normalizedStatus = String(
+                    module.status || "unknown",
+                  ).toLowerCase();
                   const status = statusPresentation[normalizedStatus] || {
                     label: "Unknown",
                     icon: CircleHelp,
-                    className: "border-white/15 bg-white/[0.04] text-neutral-300",
+                    className:
+                      "border-white/15 bg-white/[0.04] text-neutral-300",
                   };
                   const StatusIcon = status.icon;
                   return (
@@ -518,8 +561,13 @@ function StepContent({
                       <span className="text-sm text-neutral-200">
                         {module.name || `Puzzle module ${index + 1}`}
                       </span>
-                      <span className={`inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider ${status.className}`}>
-                        <StatusIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span
+                        className={`inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider ${status.className}`}
+                      >
+                        <StatusIcon
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        />
                         {status.label}
                       </span>
                     </li>
@@ -527,7 +575,10 @@ function StepContent({
                 })}
               </ul>
             ) : moduleListAvailable ? (
-              <p className="px-5 py-6 text-sm leading-6 text-neutral-400" aria-live="polite">
+              <p
+                className="px-5 py-6 text-sm leading-6 text-neutral-400"
+                aria-live="polite"
+              >
                 No puzzle modules were reported by the connected status source.
               </p>
             ) : (
@@ -567,7 +618,9 @@ function StepContent({
               <div>
                 <TechnicalLabel>Ready check</TechnicalLabel>
                 <h3 className="mt-2 text-xl font-black uppercase text-white">
-                  {canStartGame ? "System meets module requirement" : "Waiting for an active module"}
+                  {canStartGame
+                    ? "System meets module requirement"
+                    : "Waiting for an active module"}
                 </h3>
                 <p className="mt-2 max-w-xl text-sm leading-6 text-neutral-400">
                   {canStartGame
@@ -589,15 +642,20 @@ function StepContent({
               </button>
             </div>
             {startMessage ? (
-              <p className="mt-4 border-t border-white/10 pt-4 text-sm text-amber-200" role="status" aria-live="polite">
+              <p
+                className="mt-4 border-t border-white/10 pt-4 text-sm text-amber-200"
+                role="status"
+                aria-live="polite"
+              >
                 {startMessage}
               </p>
             ) : null}
             {!moduleListAvailable ? (
               <p className="mt-4 border-t border-white/10 pt-4 text-xs leading-6 text-neutral-500">
                 This route is part of the promotional website snapshot. Connect
-                the local game's real module-status source and start-game handler
-                before enabling game launch in the separate game interface.
+                the local game's real module-status source and start-game
+                handler before enabling game launch in the separate game
+                interface.
               </p>
             ) : null}
           </div>
@@ -710,7 +768,8 @@ export default function GetStartedPage({
                   Your screenshot goes here
                 </p>
                 <p className="mt-2 max-w-md text-xs leading-6 text-neutral-500">
-                  This area is intentionally empty until you add your own KTANE interface image.
+                  This area is intentionally empty until you add your own KTANE
+                  interface image.
                 </p>
               </div>
             )}
@@ -726,7 +785,10 @@ export default function GetStartedPage({
             Cooperative pressure, built for the table.
           </h1>
           <p className="mt-7 max-w-2xl text-base leading-8 text-neutral-400 sm:text-lg">
-            KTANE V1.0 is a physical cooperative puzzle device supported by a browser-based web interface and bomb manual. One player operates the hardware while the other interprets the manual, making clear communication the most important tool in the room.
+            KTANE V1.0 is a physical cooperative puzzle device supported by a
+            browser-based web interface and bomb manual. One player operates the
+            hardware while the other interprets the manual, making clear
+            communication the most important tool in the room.
           </p>
 
           <div className="mt-8 border-y border-white/10 py-6">
@@ -739,8 +801,14 @@ export default function GetStartedPage({
                 "Browser-based web interface",
                 "Cooperative two-player gameplay",
               ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-6 text-neutral-300">
-                  <span className="mt-2 h-2 w-2 shrink-0 bg-primary" aria-hidden="true" />
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-sm leading-6 text-neutral-300"
+                >
+                  <span
+                    className="mt-2 h-2 w-2 shrink-0 bg-primary"
+                    aria-hidden="true"
+                  />
                   <span>{item}</span>
                 </li>
               ))}
@@ -751,16 +819,21 @@ export default function GetStartedPage({
             type="button"
             onClick={() =>
               document.getElementById("setup-sequence")?.scrollIntoView({
-                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+                  .matches
+                  ? "auto"
+                  : "smooth",
                 block: "start",
               })
             }
-            className="mt-8 inline-flex min-h-14 w-full items-center justify-center gap-3 bg-primary px-6 py-4 text-base font-bold text-black transition-colors hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:w-fit sm:min-w-[260px]"
+            className="mt-8 inline-flex min-h-14 w-full items-center justify-center gap-3 bg-primary px-6 py-4 text-base font-bold text-black transition-colors hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:w-fit sm:min-w-[260px] rounded-md"
           >
-            Begin System Setup <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            Begin System Setup{" "}
+            <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
           <p className="mt-4 text-center text-xs text-neutral-600 sm:text-left">
-            Local gameplay is available offline when at least one puzzle module is active.
+            Local gameplay is available offline when at least one puzzle module
+            is active.
           </p>
         </div>
       </section>
@@ -776,211 +849,242 @@ export default function GetStartedPage({
           <div>
             <TechnicalLabel>01 / Operator</TechnicalLabel>
             <p className="mt-4 text-sm leading-7 text-neutral-400 sm:text-base">
-              Works directly with the physical device, relays visible clues, and performs each module action while the countdown is running.
+              Works directly with the physical device, relays visible clues, and
+              performs each module action while the countdown is running.
             </p>
           </div>
           <div>
             <TechnicalLabel>02 / Expert</TechnicalLabel>
             <p className="mt-4 text-sm leading-7 text-neutral-400 sm:text-base">
-              Uses the bomb manual to interpret those clues and communicate the correct defusal procedure without seeing the device.
+              Uses the bomb manual to interpret those clues and communicate the
+              correct defusal procedure without seeing the device.
             </p>
           </div>
         </div>
       </section>
 
       <section id="setup-sequence" className="scroll-mt-28 pt-20">
-      <header className="border-b border-white/10 pb-8">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="h-2 w-2 animate-pulse bg-primary" aria-hidden="true" />
-          <TechnicalLabel>KTANE V1.0 / SYSTEM INITIALIZATION</TechnicalLabel>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
-            DESZMAQ LABS
-          </span>
-        </div>
-        <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
-          <div>
-            <h1 className="max-w-4xl text-4xl font-black uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Prepare the system.
-              <span className="block text-primary">Start the operation.</span>
-            </h1>
-            <p className="mt-5 max-w-3xl text-sm leading-7 text-neutral-400 sm:text-base">
-              A guided setup sequence for the physical KTANE system. Connect to
-              the Core Module, open the local interface, and verify your puzzle
-              modules. Internet access is optional for local gameplay.
-            </p>
-          </div>
-          <div className="border border-emerald-500/25 bg-emerald-500/[0.04] p-4">
-            <div className="flex items-center gap-2">
-              <Power className="h-4 w-4 text-emerald-300" aria-hidden="true" />
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200">
-                Local operation
-              </span>
-            </div>
-            <p className="mt-2 text-sm font-bold text-white">Offline gameplay supported</p>
-            <p className="mt-1 text-xs leading-5 text-neutral-500">
-              At least one active puzzle module is required to start.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <div className="mt-8 flex items-center justify-between gap-4">
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
-          Sequence position / {String(activeStep + 1).padStart(2, "0")} of 06
-        </span>
-        <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
-          {Math.round(progress)}% sequence
-        </span>
-      </div>
-      <div
-        className="mt-3 h-1 overflow-hidden bg-white/[0.07]"
-        role="progressbar"
-        aria-label="Current setup sequence position"
-        aria-valuetext={`Step ${activeStep + 1} of ${steps.length}`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(progress)}
-      >
-        <div
-          className="h-full bg-primary transition-[width] duration-300 motion-reduce:transition-none"
-          style={{ width: `${progress}%` }}
-        />
-      </div>
-
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
-        <aside className="space-y-4" aria-label="Setup navigation">
-          <div className="border border-white/10 bg-[#141414]/90">
-            <div className="border-b border-white/10 px-5 py-4">
-              <TechnicalLabel>Procedure index</TechnicalLabel>
-              <h2 className="mt-2 text-sm font-bold uppercase tracking-wider text-white">
-                Initialization steps
-              </h2>
-            </div>
-            <nav className="p-2" aria-label="Get Started steps">
-              {steps.map((step, index) => {
-                const StepIcon = step.icon;
-                const isActive = activeStep === index;
-                return (
-                  <button
-                    key={step.number}
-                    type="button"
-                    onClick={() => goToStep(index)}
-                    aria-current={isActive ? "step" : undefined}
-                    className={`group flex min-h-14 w-full items-center gap-3 border-l-2 px-3 py-3 text-left transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                      isActive
-                        ? "border-primary bg-primary/[0.08]"
-                        : "border-transparent hover:border-white/20 hover:bg-white/[0.03]"
-                    }`}
-                  >
-                    <span className={`w-7 shrink-0 font-mono text-xs ${isActive ? "text-primary" : "text-neutral-600"}`}>
-                      {step.number}
-                    </span>
-                    <StepIcon
-                      className={`h-4 w-4 shrink-0 ${isActive ? "text-primary" : "text-neutral-500"}`}
-                      aria-hidden="true"
-                    />
-                    <span className={`min-w-0 flex-1 text-xs font-bold uppercase tracking-wide ${isActive ? "text-white" : "text-neutral-400"}`}>
-                      {step.title}
-                    </span>
-                  </button>
-                );
-              })}
-            </nav>
-          </div>
-
-          <div className="border border-white/10 bg-black/25 p-5">
-            <div className="flex items-center gap-2">
-              <Signal className="h-4 w-4 text-neutral-500" aria-hidden="true" />
-              <TechnicalLabel>System status</TechnicalLabel>
-            </div>
-            <div className="mt-4 space-y-3">
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-xs text-neutral-400">Hardware link</span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-amber-200">
-                  {Array.isArray(modules) ? "Data supplied" : "Not connected"}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-xs text-neutral-400">Active modules</span>
-                <span className="font-mono text-xs text-white">
-                  {activeModuleCount === null ? "—" : activeModuleCount}
-                </span>
-              </div>
-              <div className="flex items-center justify-between gap-3">
-                <span className="text-xs text-neutral-400">Internet</span>
-                <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-300">
-                  Optional
-                </span>
-              </div>
-            </div>
-            <p className="mt-4 border-t border-white/[0.07] pt-3 text-[11px] leading-5 text-neutral-600">
-              Status is only shown as live when a real module data source is
-              supplied by the host application.
-            </p>
-          </div>
-        </aside>
-
-        <section className="min-w-0 border border-white/10 bg-[#141414]/90 p-5 sm:p-7 lg:p-9" aria-labelledby="current-setup-heading">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center border border-primary/30 bg-primary/[0.06]">
-                <CurrentIcon className="h-5 w-5 text-primary" aria-hidden="true" />
-              </span>
-              <div>
-                <TechnicalLabel>Active procedure</TechnicalLabel>
-                <h2 id="current-setup-heading" className="mt-1 text-xs font-bold uppercase tracking-wider text-white">
-                  {steps[activeStep].number} / {steps[activeStep].title}
-                </h2>
-              </div>
-            </div>
-            <span className="border border-white/10 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-neutral-500">
-              KTANE / V1.0
+        <header className="border-b border-white/10 pb-8">
+          <div className="flex flex-wrap items-center gap-3">
+            <span
+              className="h-2 w-2 animate-pulse bg-primary"
+              aria-hidden="true"
+            />
+            <TechnicalLabel>KTANE V1.0 / SYSTEM INITIALIZATION</TechnicalLabel>
+            <span className="font-mono text-[10px] uppercase tracking-widest text-neutral-600">
+              DESZMAQ LABS
             </span>
           </div>
-
-          <div className="py-7">
-            <StepContent
-              activeStep={activeStep}
-              coreApSsid={coreApSsid}
-              localInterfaceUrl={localInterfaceUrl}
-              modules={modules}
-              activeModuleCount={activeModuleCount}
-              onOpenNetworkSettings={onOpenNetworkSettings}
-              onStartGame={handleStartGame}
-              startMessage={startMessage}
-            />
+          <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
+            <div>
+              <h1 className="max-w-4xl text-4xl font-black uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Prepare the system.
+                <span className="block text-primary">Start the operation.</span>
+              </h1>
+              <p className="mt-5 max-w-3xl text-sm leading-7 text-neutral-400 sm:text-base">
+                A guided setup sequence for the physical KTANE system. Connect
+                to the Core Module, open the local interface, and verify your
+                puzzle modules. Internet access is optional for local gameplay.
+              </p>
+            </div>
+            <div className="border border-emerald-500/25 bg-emerald-500/[0.04] p-4">
+              <div className="flex items-center gap-2">
+                <Power
+                  className="h-4 w-4 text-emerald-300"
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-200">
+                  Local operation
+                </span>
+              </div>
+              <p className="mt-2 text-sm font-bold text-white">
+                Offline gameplay supported
+              </p>
+              <p className="mt-1 text-xs leading-5 text-neutral-500">
+                At least one active puzzle module is required to start.
+              </p>
+            </div>
           </div>
+        </header>
 
-          <div className="flex flex-col-reverse gap-3 border-t border-white/[0.07] pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <button
-              type="button"
-              onClick={() => goToStep(activeStep - 1)}
-              disabled={activeStep === 0}
-              className="inline-flex min-h-11 items-center justify-center gap-2 border border-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-300 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-30"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Previous
-            </button>
-            {activeStep < steps.length - 1 ? (
+        <div className="mt-8 flex items-center justify-between gap-4">
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500">
+            Sequence position / {String(activeStep + 1).padStart(2, "0")} of 06
+          </span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+            {Math.round(progress)}% sequence
+          </span>
+        </div>
+        <div
+          className="mt-3 h-1 overflow-hidden bg-white/[0.07]"
+          role="progressbar"
+          aria-label="Current setup sequence position"
+          aria-valuetext={`Step ${activeStep + 1} of ${steps.length}`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
+        >
+          <div
+            className="h-full bg-primary transition-[width] duration-300 motion-reduce:transition-none"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+
+        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]">
+          <aside className="space-y-4" aria-label="Setup navigation">
+            <div className="border border-white/10 bg-[#141414]/90">
+              <div className="border-b border-white/10 px-5 py-4">
+                <TechnicalLabel>Procedure index</TechnicalLabel>
+                <h2 className="mt-2 text-sm font-bold uppercase tracking-wider text-white">
+                  Initialization steps
+                </h2>
+              </div>
+              <nav className="p-2" aria-label="Get Started steps">
+                {steps.map((step, index) => {
+                  const StepIcon = step.icon;
+                  const isActive = activeStep === index;
+                  return (
+                    <button
+                      key={step.number}
+                      type="button"
+                      onClick={() => goToStep(index)}
+                      aria-current={isActive ? "step" : undefined}
+                      className={`group flex min-h-14 w-full items-center gap-3 border-l-2 px-3 py-3 text-left transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                        isActive
+                          ? "border-primary bg-primary/[0.08]"
+                          : "border-transparent hover:border-white/20 hover:bg-white/[0.03]"
+                      }`}
+                    >
+                      <span
+                        className={`w-7 shrink-0 font-mono text-xs ${isActive ? "text-primary" : "text-neutral-600"}`}
+                      >
+                        {step.number}
+                      </span>
+                      <StepIcon
+                        className={`h-4 w-4 shrink-0 ${isActive ? "text-primary" : "text-neutral-500"}`}
+                        aria-hidden="true"
+                      />
+                      <span
+                        className={`min-w-0 flex-1 text-xs font-bold uppercase tracking-wide ${isActive ? "text-white" : "text-neutral-400"}`}
+                      >
+                        {step.title}
+                      </span>
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+
+            <div className="border border-white/10 bg-black/25 p-5">
+              <div className="flex items-center gap-2">
+                <Signal
+                  className="h-4 w-4 text-neutral-500"
+                  aria-hidden="true"
+                />
+                <TechnicalLabel>System status</TechnicalLabel>
+              </div>
+              <div className="mt-4 space-y-3">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-neutral-400">
+                    Hardware link
+                  </span>
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-amber-200">
+                    {Array.isArray(modules) ? "Data supplied" : "Not connected"}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-neutral-400">
+                    Active modules
+                  </span>
+                  <span className="font-mono text-xs text-white">
+                    {activeModuleCount === null ? "—" : activeModuleCount}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-xs text-neutral-400">Internet</span>
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-emerald-300">
+                    Optional
+                  </span>
+                </div>
+              </div>
+              <p className="mt-4 border-t border-white/[0.07] pt-3 text-[11px] leading-5 text-neutral-600">
+                Status is only shown as live when a real module data source is
+                supplied by the host application.
+              </p>
+            </div>
+          </aside>
+
+          <section
+            className="min-w-0 border border-white/10 bg-[#141414]/90 p-5 sm:p-7 lg:p-9"
+            aria-labelledby="current-setup-heading"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.07] pb-5">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 items-center justify-center border border-primary/30 bg-primary/[0.06]">
+                  <CurrentIcon
+                    className="h-5 w-5 text-primary"
+                    aria-hidden="true"
+                  />
+                </span>
+                <div>
+                  <TechnicalLabel>Active procedure</TechnicalLabel>
+                  <h2
+                    id="current-setup-heading"
+                    className="mt-1 text-xs font-bold uppercase tracking-wider text-white"
+                  >
+                    {steps[activeStep].number} / {steps[activeStep].title}
+                  </h2>
+                </div>
+              </div>
+              <span className="border border-white/10 px-2 py-1 font-mono text-[9px] uppercase tracking-widest text-neutral-500">
+                KTANE / V1.0
+              </span>
+            </div>
+
+            <div className="py-7">
+              <StepContent
+                activeStep={activeStep}
+                coreApSsid={coreApSsid}
+                localInterfaceUrl={localInterfaceUrl}
+                modules={modules}
+                activeModuleCount={activeModuleCount}
+                onOpenNetworkSettings={onOpenNetworkSettings}
+                onStartGame={handleStartGame}
+                startMessage={startMessage}
+              />
+            </div>
+
+            <div className="flex flex-col-reverse gap-3 border-t border-white/[0.07] pt-5 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
-                onClick={() => goToStep(activeStep + 1)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 bg-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                onClick={() => goToStep(activeStep - 1)}
+                disabled={activeStep === 0}
+                className="inline-flex min-h-11 items-center justify-center gap-2 border border-white/15 px-4 py-2 text-xs font-bold uppercase tracking-wider text-neutral-300 transition-colors hover:border-white/35 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-30"
               >
-                Next procedure <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Previous
               </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => goToStep(0)}
-                className="inline-flex min-h-11 items-center justify-center gap-2 border border-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                Review setup <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-        </section>
-      </div>
-
+              {activeStep < steps.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={() => goToStep(activeStep + 1)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 bg-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                >
+                  Next procedure{" "}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => goToStep(0)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 border border-primary px-5 py-2 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:bg-primary hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                >
+                  Review setup{" "}
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </section>
+        </div>
       </section>
 
       <footer className="mt-10 flex flex-col gap-2 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">

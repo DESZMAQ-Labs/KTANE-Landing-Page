@@ -1,8 +1,12 @@
+import TechnicalLabel from "../../components/TechnicalLabel";
+
 export default function PDFCard() {
   return (
     <div className="w-full border border-primary card flex flex-col lg:flex-row bg-base-100 px-5 py-8">
       <div className="lg:w-3/4">
-        <h3 className="text-primary text-sm">SECOND PLAYER / EXPERT</h3>
+        <h3 className="text-primary text-sm">
+          <TechnicalLabel>SECOND PLAYER / EXPERT</TechnicalLabel>
+        </h3>
         <h1 className="text-white text-lg font-bold my-2">
           EXPERT DEFUSAL FIELD GUIDE
         </h1>

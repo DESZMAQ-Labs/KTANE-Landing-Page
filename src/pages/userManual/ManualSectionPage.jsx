@@ -3,6 +3,7 @@ import NestedCard from "../../components/ui/NestedCard";
 import { ChevronLeft } from "lucide-react";
 import { Link, useParams } from "react-router";
 import { userManualData } from "./data/data";
+import TechnicalLabel from "../../components/TechnicalLabel";
 export default function ManualSectionPage() {
   //destructure the slug
   const { slug } = useParams();
@@ -13,7 +14,7 @@ export default function ManualSectionPage() {
   return (
     <div className="mt-10 mx-5 lg:mx-70 pt-10 flex flex-col  rounded">
       <div class="text-base-content/75 divider divider-start text-sm">
-        / {data.slug}
+        <TechnicalLabel>/ {data.slug}</TechnicalLabel>
       </div>
       <div>
         <h1 className="text-4xl font-black text-white">{data.title}</h1>
