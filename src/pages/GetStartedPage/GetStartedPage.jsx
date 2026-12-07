@@ -1086,15 +1086,6 @@ export default function GetStartedPage({
           </section>
         </div>
       </section>
-
-      <footer className="mt-10 flex flex-col gap-2 border-t border-white/[0.07] pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-600">
-          KTANE // Physical cooperative puzzle system
-        </p>
-        <p className="text-xs text-neutral-600">
-          DESZMAQ Labs / Setup reference / V1.0
-        </p>
-      </footer>
     </main>
   );
 }

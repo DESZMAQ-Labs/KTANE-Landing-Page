@@ -8,6 +8,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import ScrollToTop from "./components/ScrollToTop";
 import GetStartedPage from "./pages/GetStartedPage/GetStartedPage";
 import ScrollToTopButton from "./components/ScrollToTopButton";
+import Footer from "./components/ui/Footer";
 
 export default function App() {
   return (
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/get-started" element={<GetStartedPage />} />
           <Route path="*" element={<ErrorPage />} />
         </Routes>
+        <Footer />
       </div>
     </BrowserRouter>
   );
